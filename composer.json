@@ -30,7 +30,7 @@
         "phpstan/phpstan": "^2.1",
         "phpstan/phpstan-doctrine": "^2.0",
         "phpstan/phpstan-webmozart-assert": "^2.0",
-        "phpunit/phpunit": "^10.5",
+        "phpunit/phpunit": "^13.4",
         "robertfausk/behat-panther-extension": "^1.1 || ^2.0",
         "sylius-labs/coding-standard": "^4.4",
         "sylius/sylius-rector": "^3.0",
