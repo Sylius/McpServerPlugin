@@ -13,7 +13,7 @@
         "symfony/mcp-bundle": "^0.15"
     },
     "require-dev": {
-        "behat/behat": "^3.16 || 4.0.0-alpha1",
+        "behat/behat": "^4.1.1",
         "behat/mink": "^1.13",
         "dmore/behat-chrome-extension": "^1.4",
         "dmore/chrome-mink-driver": "^2.9",
