@@ -61,15 +61,6 @@
             "migrations/.gitignore"
         ]
     },
-    "friends-of-behat/symfony-extension": {
-        "version": "2.6",
-        "recipe": {
-            "repo": "github.com/symfony/recipes-contrib",
-            "branch": "main",
-            "version": "2.0",
-            "ref": "1e012e04f573524ca83795cd19df9ea690adb604"
-        }
-    },
     "knplabs/knp-gaufrette-bundle": {
         "version": "v0.9.0"
     },
@@ -350,15 +341,6 @@
         "files": [
             "config/packages/monolog.yaml"
         ]
-    },
-    "symfony/panther": {
-        "version": "2.2",
-        "recipe": {
-            "repo": "github.com/symfony/recipes",
-            "branch": "main",
-            "version": "1.0",
-            "ref": "b57a86d4d5b1e2a8cf9be757976e252fb411ea2a"
-        }
     },
     "symfony/property-info": {
         "version": "7.3",
