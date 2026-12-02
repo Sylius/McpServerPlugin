@@ -17,3 +17,15 @@ mcp:
         sylius_shop:
             http:
                 allowed_hosts: false
+
+when@test:
+    parameters:
+        sylius_mcp_server.http_client.private_network_allowed_hosts: ['media.internal']
+
+    framework:
+        http_client:
+            mock_response_factory: Tests\Sylius\McpServerPlugin\Functional\HttpClient\RecordingMockResponseFactory
+
+    services:
+        Tests\Sylius\McpServerPlugin\Functional\HttpClient\RecordingMockResponseFactory:
+            public: true

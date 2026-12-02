@@ -14,7 +14,7 @@ declare(strict_types=1);
 namespace Sylius\McpServerPlugin\Tool\Order;
 
 use Mcp\Capability\Attribute\McpTool;
-use Symfony\Component\HttpFoundation\RequestStack;
+use Sylius\McpServerPlugin\HttpClient\UrlOrigin;
 
 #[McpTool(
     name: 'complete_checkout',
@@ -23,7 +23,8 @@ use Symfony\Component\HttpFoundation\RequestStack;
 final readonly class Complete
 {
     public function __construct(
-        private RequestStack $requestStack,
+        private string $shopBaseUri,
+        private string $shopUrl = '',
     ) {
     }
 
@@ -32,12 +33,20 @@ final readonly class Complete
      */
     public function __invoke(string $tokenValue): string
     {
-        $baseUrl = $this->requestStack->getCurrentRequest()?->getSchemeAndHttpHost() ?? '';
-        $checkoutUrl = $baseUrl . '/checkout/resume/' . urlencode($tokenValue);
+        $checkoutUrl = $this->resolveShopUrl() . '/checkout/resume/' . urlencode($tokenValue);
 
         return (string) json_encode([
             'checkout_url' => $checkoutUrl,
             'message' => 'Share this URL with the customer to complete the purchase in their browser: ' . $checkoutUrl,
         ]);
+    }
+
+    private function resolveShopUrl(): string
+    {
+        if ($this->shopUrl !== '') {
+            return rtrim($this->shopUrl, '/');
+        }
+
+        return (string) UrlOrigin::of($this->shopBaseUri);
     }
 }

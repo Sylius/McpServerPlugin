@@ -25,7 +25,14 @@ trait DownloadsImagesTrait
      */
     private function downloadImages(array $urls): array
     {
-        $responses = array_map(fn (string $url) => $this->httpClient->request('GET', $url), $urls);
+        $responses = [];
+        foreach ($urls as $url) {
+            try {
+                $responses[] = $this->httpClient->request('GET', $url);
+            } catch (\Throwable) {
+            }
+        }
+
         $contents = [];
 
         foreach ($responses as $response) {

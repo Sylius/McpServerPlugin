@@ -113,6 +113,20 @@ To learn more, see the official MCP introduction at [modelcontextprotocol.io](ht
 
 The HTTP endpoint is available at `/mcp/shop`.
 
+By default, the endpoint accepts only requests sent to `localhost`, `127.0.0.1` or `[::1]` (DNS rebinding protection of `symfony/mcp-bundle`).
+To expose it under your shop's domain, list the hostnames explicitly:
+
+```yaml
+# config/packages/mcp.yaml
+mcp:
+    servers:
+        sylius_shop:
+            http:
+                allowed_hosts: ['myshop.example.com']
+```
+
+Avoid `allowed_hosts: false` and `['*']` in production, as they accept requests with any `Host` header.
+
 ### MCP Server Configuration
 
 For more options, refer to the [symfony/mcp-bundle documentation](https://symfony.com/doc/current/ai/bundles/mcp-bundle.html).
@@ -134,18 +148,34 @@ sylius_mcp_server.http_client.api_shop_merge_patch:
         - 'Content-Type: application/merge-patch+json'
 ```
 
-The default API base URI is `https://localhost:8000/api/v2/shop/`, and can be overridden using the environment variable `SYLIUS_MCP_SERVER_API_SHOP_BASE_URI`.
+The API base URI is always taken from the `SYLIUS_MCP_SERVER_API_SHOP_BASE_URI` environment variable, never from the incoming request, so it has to be set in every environment where the default (`https://localhost:8000/api/v2/shop/`) does not point to your shop.
+
+The `checkout_url` returned by `complete_checkout` is built from `SYLIUS_MCP_SERVER_SHOP_URL`, the public address of the shop as seen by the customer's browser. When it is empty, the origin of the API base URI is used instead. Set it whenever the API base URI is an internal address (for example `http://nginx/api/v2/shop/`).
+
+As both values are fixed in configuration, a single MCP server works with the one channel resolved for the configured host. Shops with several hostname-based channels are not served per request host.
+
+Both clients send requests to the shop's origin as usual. Requests to any other host (for example product images served from a CDN) are made through Symfony's `NoPrivateNetworkHttpClient`, so they cannot reach private or internal network addresses.
+
+If some images are served from a private network host other than the shop's origin (for example an internal media server, or the shop's own host when image URLs are generated with a different scheme or port), allow it explicitly:
+
+```yaml
+# config/packages/sylius_mcp_server.yaml
+parameters:
+    sylius_mcp_server.http_client.private_network_allowed_hosts: ['media.internal']
+```
 
 #### Environment variables
 
 | Variable                              | Default                          | Description                                                                                        |
 |---------------------------------------|----------------------------------|----------------------------------------------------------------------------------------------------|
 | `SYLIUS_MCP_SERVER_API_SHOP_BASE_URI` | `https://localhost:8000/api/v2/shop/` | Base URI of the Sylius Shop API (with trailing slash). Used by all tools to call the Sylius API. |
+| `SYLIUS_MCP_SERVER_SHOP_URL`          | empty (origin of the API base URI)    | Public URL of the shop, used to build the `checkout_url` returned by `complete_checkout`.        |
 
 Set it in your `.env.local`:
 
 ```dotenv
 SYLIUS_MCP_SERVER_API_SHOP_BASE_URI=https://myshop.example.com/api/v2/shop/
+SYLIUS_MCP_SERVER_SHOP_URL=https://myshop.example.com
 ```
 
 ### Tools
@@ -219,6 +249,7 @@ use Mcp\Capability\Attribute\McpTool;
 use Mcp\Schema\Content\Content;
 use Mcp\Schema\Content\TextContent;
 use Sylius\McpServerPlugin\Tool\DownloadsImagesTrait;
+use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
 
 #[McpTool(name: 'my_tool', description: '...')]
@@ -226,7 +257,10 @@ final readonly class MyTool
 {
     use DownloadsImagesTrait;
 
-    public function __construct(private HttpClientInterface $httpClient) {}
+    public function __construct(
+        #[Autowire(service: 'sylius_mcp_server.http_client.api_shop')]
+        private HttpClientInterface $httpClient,
+    ) {}
 
     /** @return Content[] */
     public function __invoke(): array
@@ -239,7 +273,9 @@ final readonly class MyTool
 }
 ```
 
-The trait requires a `$httpClient` property (`HttpClientInterface`) on the using class. It fetches all URLs concurrently, reads the `Content-Type` header for the MIME type, and returns an array of `ImageContent` objects.
+The trait requires a `$httpClient` property (`HttpClientInterface`) on the using class. It fetches all URLs concurrently, reads the `Content-Type` header for the MIME type, and returns an array of `ImageContent` objects. URLs that fail to download are skipped.
+
+Inject the `sylius_mcp_server.http_client.api_shop` service as `$httpClient` (as in the example above), so that image URLs outside the shop's origin cannot reach private network addresses.
 
 ### Usage Example
 

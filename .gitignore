@@ -1,5 +1,6 @@
 /vendor/
 /node_modules/
+/var/
 /composer.lock
 
 /etc/build/*
