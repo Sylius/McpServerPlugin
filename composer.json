@@ -19,7 +19,7 @@
         "dmore/chrome-mink-driver": "^2.9",
         "friends-of-behat/mink-browserkit-driver": "^1.6",
         "friends-of-behat/mink-debug-extension": "^2.1",
-        "friends-of-behat/mink-extension": "^2.7 || 3.0.0-alpha1",
+        "friends-of-behat/mink-extension": "^3.0.0",
         "friends-of-behat/page-object-extension": "^0.3",
         "friends-of-behat/suite-settings-extension": "^1.1",
         "friends-of-behat/symfony-extension": "^2.6",
