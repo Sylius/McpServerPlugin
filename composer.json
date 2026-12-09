@@ -32,6 +32,9 @@
         "symfony/web-profiler-bundle": "^7.4 || ^8.0",
         "symfony/webpack-encore-bundle": "^2.2"
     },
+    "conflict": {
+        "gedmo/doctrine-extensions": "<3.22.2"
+    },
     "config": {
         "sort-packages": true,
         "allow-plugins": {
