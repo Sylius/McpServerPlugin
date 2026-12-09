@@ -25,7 +25,7 @@ We work on stable, supported and up-to-date versions of packages. We recommend y
 | Package       | Version |
 |---------------|---------|
 | PHP           | ^8.2    |
-| sylius/sylius | ^2.1    |
+| sylius/sylius | ^2.2    |
 | MySQL         | ^8.4    |
 | NodeJS        | ^20.x   |
 

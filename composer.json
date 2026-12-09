@@ -9,7 +9,7 @@
     "license": "proprietary",
     "require": {
         "php": "^8.2",
-        "sylius/sylius": "^2.1",
+        "sylius/sylius": "^2.2",
         "symfony/mcp-bundle": "^0.15"
     },
     "require-dev": {
@@ -22,7 +22,7 @@
         "phpunit/phpunit": "^10.5",
         "sylius-labs/coding-standard": "^4.4",
         "sylius/sylius-rector": "^3.0",
-        "sylius/test-application": "^2.1.0@alpha",
+        "sylius/test-application": "^2.2.0@alpha",
         "symfony/browser-kit": "^7.4 || ^8.0",
         "symfony/debug-bundle": "^7.4 || ^8.0",
         "symfony/dotenv": "^7.4 || ^8.0",
