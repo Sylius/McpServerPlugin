@@ -14,7 +14,7 @@ declare(strict_types=1);
 namespace Symfony\Component\DependencyInjection\Loader\Configurator;
 
 use Sylius\McpServerPlugin\Controller\Shop\CheckoutResumeAction;
-use Sylius\McpServerPlugin\HttpClient\RequestAwareShopApiClient;
+use Sylius\McpServerPlugin\HttpClient\ShopApiHttpClient;
 use Sylius\McpServerPlugin\Tool\Channel\Fetch as ChannelFetch;
 use Sylius\McpServerPlugin\Tool\Currency\Fetch as CurrencyFetch;
 use Sylius\McpServerPlugin\Tool\Order\AddItem;
@@ -38,11 +38,21 @@ return static function (ContainerConfigurator $container): void {
         ->autowire()
         ->tag('controller.service_arguments');
 
-    $services->set('sylius_mcp_server.http_client.api_shop', RequestAwareShopApiClient::class)
-        ->args([service('sylius_mcp_server.http_client.api_shop.base'), service('request_stack')]);
+    $services->set('sylius_mcp_server.http_client.api_shop', ShopApiHttpClient::class)
+        ->args([
+            service('sylius_mcp_server.http_client.api_shop.base'),
+            param('sylius_mcp_server.api.shop_base_uri'),
+            param('sylius_mcp_server.http_client.private_network_allowed_hosts'),
+        ])
+        ->tag('kernel.reset', ['method' => 'reset']);
 
-    $services->set('sylius_mcp_server.http_client.api_shop_merge_patch', RequestAwareShopApiClient::class)
-        ->args([service('sylius_mcp_server.http_client.api_shop_merge_patch.base'), service('request_stack')]);
+    $services->set('sylius_mcp_server.http_client.api_shop_merge_patch', ShopApiHttpClient::class)
+        ->args([
+            service('sylius_mcp_server.http_client.api_shop_merge_patch.base'),
+            param('sylius_mcp_server.api.shop_base_uri'),
+            param('sylius_mcp_server.http_client.private_network_allowed_hosts'),
+        ])
+        ->tag('kernel.reset', ['method' => 'reset']);
 
     $services->set(ChannelFetch::class)
         ->args([service('sylius_mcp_server.http_client.api_shop')])
@@ -93,7 +103,7 @@ return static function (ContainerConfigurator $container): void {
         ->tag('mcp.tool');
 
     $services->set(Complete::class)
-        ->args([service('request_stack')])
+        ->args([param('sylius_mcp_server.api.shop_base_uri'), param('sylius_mcp_server.shop_url')])
         ->tag('mcp.tool');
 
     $services->set(PaymentMethodSelect::class)

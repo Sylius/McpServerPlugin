@@ -1,6 +1,9 @@
 parameters:
     env(SYLIUS_MCP_SERVER_API_SHOP_BASE_URI): 'https://localhost:8000/api/v2/shop/'
     sylius_mcp_server.api.shop_base_uri: '%env(SYLIUS_MCP_SERVER_API_SHOP_BASE_URI)%'
+    env(SYLIUS_MCP_SERVER_SHOP_URL): ''
+    sylius_mcp_server.shop_url: '%env(SYLIUS_MCP_SERVER_SHOP_URL)%'
+    sylius_mcp_server.http_client.private_network_allowed_hosts: []
 
 framework:
     cache:
@@ -26,7 +29,7 @@ mcp:
     servers:
         sylius_shop:
             name: 'Sylius Shop MCP Server'
-            version: '0.3.0'
+            version: '0.4.0'
             transports:
                 stdio: true
                 http: true

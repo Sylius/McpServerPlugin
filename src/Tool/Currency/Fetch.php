@@ -34,7 +34,7 @@ final readonly class Fetch
     {
         $response = $this->httpClient->request(
             'GET',
-            sprintf('currencies/%s', $code),
+            sprintf('currencies/%s', urlencode($code)),
         );
 
         return $response->getContent();
