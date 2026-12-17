@@ -46,5 +46,5 @@
     )
     ```
 
-1. `symfony/http-client` (`^6.4.51 || ^7.4.24`) and `symfony/http-foundation` (`^6.4.41 || ^7.4.13`) are now required
+1. `symfony/http-client` (`^6.4.51 || ^7.4.24 || ^8.1.12`) and `symfony/http-foundation` (`^6.4.41 || ^7.4.13 || ^8.0.13`) are now required
    directly, at versions containing the security fixes of `NoPrivateNetworkHttpClient` and `IpUtils`.
