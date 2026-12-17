@@ -10,8 +10,8 @@
     "require": {
         "php": "^8.2",
         "sylius/sylius": "^2.1",
-        "symfony/http-client": "^6.4.51 || ^7.4.24 || ^8.1.12",
-        "symfony/http-foundation": "^6.4.41 || ^7.4.13 || ^8.0.13",
+        "symfony/http-client": "^7.4.24 || ^8.1.12",
+        "symfony/http-foundation": "^7.4.13 || ^8.0.13",
         "symfony/mcp-bundle": "^0.15"
     },
     "require-dev": {
